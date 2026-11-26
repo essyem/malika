@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Management | Al Malika Trading Centre</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+<header class="bg-[#1E293B] text-white border-b-4 border-[#8CC63F] px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+        <span class="font-extrabold text-lg">AL MALIKA</span>
+        <span class="text-xs uppercase tracking-widest text-[#8CC63F] font-semibold">Lead Management</span>
+    </div>
+    <div class="flex items-center gap-4 text-sm">
+        <a href="/" class="hover:text-[#8CC63F]">View Website</a>
+        <a href="/admin/" class="hover:text-[#8CC63F]">Django Admin</a>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 mb-8">
+        <a href="/leads/" class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 font-semibold">Total Leads</div>
+            <div class="text-2xl font-black text-[#1E293B]">{{ counts.total }}</div>
+        </a>
+        <a href="/leads/?status=new" class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="text-xs text-blue-600 font-semibold">New</div>
+            <div class="text-2xl font-black text-[#1E293B]">{{ counts.new }}</div>
+        </a>
+        <a href="/leads/?status=contacted" class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="text-xs text-amber-600 font-semibold">Contacted</div>
+            <div class="text-2xl font-black text-[#1E293B]">{{ counts.contacted }}</div>
+        </a>
+        <a href="/leads/?status=qualified" class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="text-xs text-emerald-600 font-semibold">Qualified</div>
+            <div class="text-2xl font-black text-[#1E293B]">{{ counts.qualified }}</div>
+        </a>
+        <a href="/leads/?status=closed" class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 font-semibold">Closed</div>
+            <div class="text-2xl font-black text-[#1E293B]">{{ counts.closed }}</div>
+        </a>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-left text-sm">
+            <thead class="bg-slate-100 text-slate-600 uppercase text-xs">
+                <tr>
+                    <th class="px-5 py-3.5">Date</th>
+                    <th class="px-5 py-3.5">Customer</th>
+                    <th class="px-5 py-3.5">Service</th>
+                    <th class="px-5 py-3.5">Message</th>
+                    <th class="px-5 py-3.5">Status &amp; Notes</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+                {% for lead in leads %}
+                <tr class="hover:bg-slate-50">
+                    <td class="px-5 py-4 whitespace-nowrap text-xs text-slate-500">{{ lead.created_at|date:"M d, Y H:i" }}</td>
+                    <td class="px-5 py-4">
+                        <div class="font-bold text-[#1E293B]">{{ lead.name }}</div>
+                        <div class="text-xs text-slate-500">{{ lead.phone }}{% if lead.email %} · {{ lead.email }}{% endif %}</div>
+                    </td>
+                    <td class="px-5 py-4 whitespace-nowrap text-xs font-semibold">{{ lead.get_service_interest_display }}</td>
+                    <td class="px-5 py-4 max-w-xs text-slate-700">{{ lead.message }}</td>
+                    <td class="px-5 py-4">
+                        <form method="post" action="{% url 'update_lead_status' lead.id %}" class="flex flex-col sm:flex-row gap-2">
+                            {% csrf_token %}
+                            <select name="status" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white">
+                                {% for val, lbl in status_choices %}
+                                    <option value="{{ val }}" {% if lead.status == val %}selected{% endif %}>{{ lbl }}</option>
+                                {% endfor %}
+                            </select>
+                            <input type="text" name="notes" value="{{ lead.notes }}" placeholder="Add note..." class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+                            <button type="submit" class="px-3 py-1.5 rounded-lg bg-[#1E293B] text-white text-xs font-semibold hover:bg-slate-800">Save</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="px-5 py-10 text-center text-slate-500">No leads yet. Direct messages from the website will appear here.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

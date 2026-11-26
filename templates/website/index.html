@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Malika Trading Centre | Computer Sales, Service, Accessories, Printer Toners & Networking in Musheireb, Doha</title>
+    <meta name="description" content="Al Malika Trading Centre in Sofitel Building, Musheireb, Doha, Qatar. Computer & laptop sales, chip-level service, genuine accessories, printer toners & enterprise networking.">
+    <meta name="keywords" content="Al Malika Trading Centre, computer sales Doha, laptop repair Musheireb, printer toners Qatar, networking Doha, Sofitel Building Musheireb">
+
+    <!-- Fonts: Satoshi + Figtree -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS + DaisyUI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Satoshi"', '"Figtree"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1E293B',
+                            900: '#0F172A',
+                        },
+                        limebrand: {
+                            400: '#A3D95B',
+                            500: '#8CC63F',
+                            600: '#74A82F',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Alpine.js & HTMX 2 -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.2"></script>
+
+    <style>
+        body {
+            font-family: 'Satoshi', 'Figtree', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        #fireworks-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        .clean-card {
+            background: #ffffff;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .clean-card:hover {
+            transform: translateY(-4px);
+            border-color: #8CC63F;
+            box-shadow: 0 14px 30px -6px rgba(30, 41, 59, 0.12);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-limebrand-500 selection:text-navy-900">
+
+<!-- JS Fireworks Canvas -->
+<canvas id="fireworks-canvas"></canvas>
+
+<!-- Sticky Header -->
+<header class="sticky top-0 z-50 bg-navy-800/95 backdrop-blur border-b-4 border-limebrand-500 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <a href="#hero" class="flex items-center gap-3 group">
+            <!-- Circular M Logo from Business Card -->
+            <div class="w-12 h-12 rounded-full bg-navy-900 border-2 border-white flex items-center justify-center shadow-sm group-hover:border-limebrand-500 transition">
+                <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 46V18L32 36L48 18V46" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div>
+                <div class="text-lg sm:text-xl font-extrabold tracking-wide leading-none">AL MALIKA</div>
+                <div class="text-[11px] tracking-[0.22em] text-limebrand-500 font-semibold uppercase mt-1">Trading Centre</div>
+            </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-200">
+            <a href="#services" class="hover:text-limebrand-500 transition">Services</a>
+            <a href="#why-us" class="hover:text-limebrand-500 transition">Why Al Malika</a>
+            <a href="#solutions" class="hover:text-limebrand-500 transition">Solutions</a>
+            <a href="#direct-message" class="hover:text-limebrand-500 transition">Direct Message</a>
+            <a href="#contact" class="hover:text-limebrand-500 transition">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+            <button onclick="launchFireworksBurst(5)" title="Celebrate!" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-700/70 hover:bg-slate-700 text-xs font-semibold text-limebrand-400 transition">
+                <i class="fa-solid fa-sparkles"></i>
+            </button>
+            <a href="https://wa.me/97477656456" target="_blank" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-limebrand-500 hover:bg-limebrand-600 text-navy-900 font-bold text-sm transition shadow-sm">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span class="hidden sm:inline">WhatsApp</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section id="hero" class="relative overflow-hidden bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800 text-white text-xs font-semibold tracking-wide">
+                <span class="w-2 h-2 rounded-full bg-limebrand-500 animate-pulse"></span>
+                Sofitel Building, Musheireb, Doha, Qatar
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-navy-800 tracking-tight leading-[1.08]">
+                Complete IT Hardware, <span class="text-limebrand-600">Service</span> &amp; Networking Partner.
+            </h1>
+
+            <p class="text-lg text-slate-600 max-w-2xl leading-relaxed">
+                <strong>Al Malika Trading Centre</strong> delivers reliable Computer Sales, Chip-Level Laptop &amp; PC Service, Genuine Accessories, Printer Toners, and Enterprise Networking right in the heart of Musheireb, Doha.
+            </p>
+
+            <div class="flex flex-wrap gap-4 pt-2">
+                <a href="#direct-message" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-sm shadow-lg transition">
+                    <i class="fa-solid fa-paper-plane text-limebrand-500"></i>
+                    Send Direct Message
+                </a>
+                <a href="tel:+97477656456" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-limebrand-500 hover:bg-limebrand-600 text-navy-900 font-bold text-sm shadow-sm transition">
+                    <i class="fa-solid fa-phone"></i>
+                    Call +974 77656456
+                </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 max-w-lg">
+                <div>
+                    <div class="text-2xl font-black text-navy-800">Same-Day</div>
+                    <div class="text-xs text-slate-500 font-medium">Diagnostics &amp; Service</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-black text-navy-800">100%</div>
+                    <div class="text-xs text-slate-500 font-medium">Genuine Toners &amp; Parts</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-black text-navy-800">Doha</div>
+                    <div class="text-xs text-slate-500 font-medium">Musheireb Hub</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Business Card Inspired Showcase Card -->
+        <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-navy-800 text-white p-8 shadow-2xl border-b-8 border-limebrand-500 relative overflow-hidden">
+                <div class="flex items-center justify-between mb-8">
+                    <div class="w-16 h-16 rounded-full bg-navy-900 border-2 border-white flex items-center justify-center">
+                        <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 46V18L32 36L48 18V46" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-limebrand-500/20 text-limebrand-400 text-xs font-bold border border-limebrand-500/40">
+                        Open in Musheireb
+                    </span>
+                </div>
+
+                <h2 class="text-2xl font-extrabold tracking-wide">FIROZ K</h2>
+                <p class="text-limebrand-500 text-sm font-semibold mb-6">Manager — Al Malika Trading Centre</p>
+
+                <div class="space-y-3.5 text-sm text-slate-200 border-t border-slate-700 pt-6">
+                    <a href="tel:+97477656456" class="flex items-center gap-3 hover:text-limebrand-400 transition">
+                        <span class="w-8 h-8 rounded-lg bg-navy-900 flex items-center justify-center text-limebrand-500"><i class="fa-solid fa-mobile-screen"></i></span>
+                        +974 77656456
+                    </a>
+                    <a href="tel:+97466824607" class="flex items-center gap-3 hover:text-limebrand-400 transition">
+                        <span class="w-8 h-8 rounded-lg bg-navy-900 flex items-center justify-center text-limebrand-500"><i class="fa-solid fa-phone"></i></span>
+                        +974 66824607
+                    </a>
+                    <a href="mailto:almalika98@gmail.com" class="flex items-center gap-3 hover:text-limebrand-400 transition">
+                        <span class="w-8 h-8 rounded-lg bg-navy-900 flex items-center justify-center text-limebrand-500"><i class="fa-solid fa-envelope"></i></span>
+                        almalika98@gmail.com
+                    </a>
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-navy-900 flex items-center justify-center text-limebrand-500"><i class="fa-solid fa-location-dot"></i></span>
+                        Sofitel Building, Musheireb, Doha, Qatar
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-widest text-limebrand-600">What We Do</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-navy-800 mt-2">Core Products &amp; Services</h2>
+            <p class="text-slate-600 mt-3">Everything your office or personal setup needs—from new hardware to chip-level repairs and genuine printer supplies.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="clean-card rounded-2xl p-7">
+                <div class="w-12 h-12 rounded-xl bg-navy-800 text-limebrand-500 flex items-center justify-center text-xl mb-5">
+                    <i class="fa-solid fa-laptop"></i>
+                </div>
+                <h3 class="text-xl font-bold text-navy-800 mb-2">Computer &amp; Laptop Sales</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">Business laptops, workstations, desktops, and custom-built PCs from leading global brands with warranty support.</p>
+            </div>
+
+            <div class="clean-card rounded-2xl p-7">
+                <div class="w-12 h-12 rounded-xl bg-navy-800 text-limebrand-500 flex items-center justify-center text-xl mb-5">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <h3 class="text-xl font-bold text-navy-800 mb-2">Hardware &amp; Chip-Level Service</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">Screen replacement, motherboard chip-level repair, SSD/RAM upgrades, keyboard fixes, and OS recovery.</p>
+            </div>
+
+            <div class="clean-card rounded-2xl p-7">
+                <div class="w-12 h-12 rounded-xl bg-navy-800 text-limebrand-500 flex items-center justify-center text-xl mb-5">
+                    <i class="fa-solid fa-keyboard"></i>
+                </div>
+                <h3 class="text-xl font-bold text-navy-800 mb-2">Accessories &amp; Peripherals</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">Keyboards, mice, monitors, docking stations, SSDs, cables, bags, and essential daily IT accessories.</p>
+            </div>
+
+            <div class="clean-card rounded-2xl p-7">
+                <div class="w-12 h-12 rounded-xl bg-navy-800 text-limebrand-500 flex items-center justify-center text-xl mb-5">
+                    <i class="fa-solid fa-print"></i>
+                </div>
+                <h3 class="text-xl font-bold text-navy-800 mb-2">Printer Toners &amp; Cartridges</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">Original and high-yield compatible toners, ink cartridges, and drum units for HP, Canon, Brother, and Epson.</p>
+            </div>
+
+            <div class="clean-card rounded-2xl p-7">
+                <div class="w-12 h-12 rounded-xl bg-navy-800 text-limebrand-500 flex items-center justify-center text-xl mb-5">
+                    <i class="fa-solid fa-network-wired"></i>
+                </div>
+                <h3 class="text-xl font-bold text-navy-800 mb-2">Office Networking &amp; Wi-Fi</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">Structured cabling, routers, switches, access points, and secure office network setup across Doha.</p>
+            </div>
+
+            <div class="clean-card rounded-2xl p-7">
+                <div class="w-12 h-12 rounded-xl bg-navy-800 text-limebrand-500 flex items-center justify-center text-xl mb-5">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <h3 class="text-xl font-bold text-navy-800 mb-2">IT Support &amp; Maintenance</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">Fast on-site and in-store troubleshooting, annual maintenance, and priority support for businesses.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Al Malika -->
+<section id="why-us" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-limebrand-600">Why Choose Us</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-navy-800">Trusted in Musheireb for Speed, Quality &amp; Honesty</h2>
+            <p class="text-slate-600 leading-relaxed">
+                Whether you are a business needing bulk printer toners and office networking, or an individual with a broken laptop screen, we provide transparent quotes and fast turnaround.
+            </p>
+            <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-limebrand-500 text-navy-900 flex items-center justify-center text-xs font-bold mt-0.5"><i class="fa-solid fa-check"></i></span>
+                    <div><strong class="text-navy-800">Central Location:</strong> Easy access at Sofitel Building, Musheireb, Doha.</div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-limebrand-500 text-navy-900 flex items-center justify-center text-xs font-bold mt-0.5"><i class="fa-solid fa-check"></i></span>
+                    <div><strong class="text-navy-800">Direct Manager Access:</strong> Speak directly with Firoz K for bulk orders &amp; corporate pricing.</div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-limebrand-500 text-navy-900 flex items-center justify-center text-xs font-bold mt-0.5"><i class="fa-solid fa-check"></i></span>
+                    <div><strong class="text-navy-800">Quality Guaranteed:</strong> Genuine parts, tested hardware, and reliable after-sales support.</div>
+                </li>
+            </ul>
+        </div>
+
+        <div id="solutions" class="rounded-3xl bg-navy-800 text-white p-8 sm:p-10 border-l-8 border-limebrand-500">
+            <h3 class="text-2xl font-bold mb-4">Business &amp; Corporate Solutions</h3>
+            <p class="text-slate-300 text-sm mb-6">Tailored IT procurement and maintenance packages for offices, clinics, shops, and startups in Qatar.</p>
+            <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-navy-900/80 border border-slate-700">
+                    <i class="fa-solid fa-boxes-stacked text-limebrand-500 mb-2 text-lg"></i>
+                    <div class="font-bold">Bulk Toner Supply</div>
+                    <div class="text-slate-400 text-xs mt-1">Scheduled delivery for offices</div>
+                </div>
+                <div class="p-4 rounded-xl bg-navy-900/80 border border-slate-700">
+                    <i class="fa-solid fa-server text-limebrand-500 mb-2 text-lg"></i>
+                    <div class="font-bold">Office Setup</div>
+                    <div class="text-slate-400 text-xs mt-1">PCs, printers &amp; Wi-Fi</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Direct Message / Lead Capture Section (HTMX) -->
+<section id="direct-message" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-limebrand-600">Direct Message</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-navy-800 mt-2">Send Us a Direct Message</h2>
+            <p class="text-slate-600 mt-2">Need a quote for laptops, printer toners, repairs, or networking? Message us directly and our team will respond promptly.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200">
+            <div id="lead-response" class="mb-6"></div>
+
+            <form hx-post="{% url 'submit_lead' %}"
+                  hx-target="#lead-response"
+                  hx-swap="innerHTML"
+                  hx-on::after-request="if(event.detail.successful){ this.reset(); launchFireworksBurst(8); }"
+                  class="space-y-5">
+                {% csrf_token %}
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-navy-800 mb-1.5">Your Name *</label>
+                        <input type="text" name="name" required placeholder="e.g. Ahmed Al-Mansoor"
+                               class="input input-bordered w-full bg-slate-50 focus:border-limebrand-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-navy-800 mb-1.5">Phone / WhatsApp *</label>
+                        <input type="text" name="phone" required placeholder="+974 XXXX XXXX"
+                               class="input input-bordered w-full bg-slate-50 focus:border-limebrand-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-navy-800 mb-1.5">Email (Optional)</label>
+                        <input type="email" name="email" placeholder="you@company.com"
+                               class="input input-bordered w-full bg-slate-50 focus:border-limebrand-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-navy-800 mb-1.5">Service Needed</label>
+                        <select name="service_interest" class="select select-bordered w-full bg-slate-50 focus:border-limebrand-500 focus:outline-none">
+                            {% for value, label in service_choices %}
+                                <option value="{{ value }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-navy-800 mb-1.5">Message *</label>
+                    <textarea name="message" rows="4" required placeholder="Tell us about your laptop issue, toner model, or hardware requirement..."
+                              class="textarea textarea-bordered w-full bg-slate-50 focus:border-limebrand-500 focus:outline-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-base shadow-lg transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane text-limebrand-500"></i>
+                    Send Direct Message
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact" class="bg-navy-800 text-slate-300 pt-14 pb-10 border-t-4 border-limebrand-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10 pb-10 border-b border-slate-700">
+        <div>
+            <div class="text-xl font-extrabold text-white">AL MALIKA TRADING CENTRE</div>
+            <p class="text-sm text-slate-400 mt-2">Computer Sales, Service, Accessories, Printer Toners &amp; Networking.</p>
+        </div>
+        <div class="space-y-2 text-sm">
+            <div class="font-bold text-white mb-2">Contact Us</div>
+            <div><i class="fa-solid fa-user text-limebrand-500 mr-2"></i>Firoz K (Manager)</div>
+            <div><i class="fa-solid fa-phone text-limebrand-500 mr-2"></i>+974 77656456 / +974 66824607</div>
+            <div><i class="fa-solid fa-envelope text-limebrand-500 mr-2"></i>almalika98@gmail.com</div>
+        </div>
+        <div class="space-y-2 text-sm">
+            <div class="font-bold text-white mb-2">Location</div>
+            <div><i class="fa-solid fa-location-dot text-limebrand-500 mr-2"></i>Sofitel Building, Musheireb, Doha, Qatar</div>
+            <div class="pt-2">
+                <a href="/leads/" class="text-xs text-slate-400 hover:text-limebrand-400 underline">Staff Lead Portal</a>
+            </div>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-center text-xs text-slate-400">
+        &copy; 2026 Al Malika Trading Centre. All rights reserved.
+    </div>
+</footer>
+
+<!-- JS Fireworks Engine -->
+<script>
+(function() {
+    const canvas = document.getElementById('fireworks-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId = null;
+
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const colors = ['#8CC63F', '#A3D95B', '#FFFFFF', '#38BDF8', '#FACC15'];
+
+    function createBurst(x, y) {
+        const count = 42;
+        for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+            const speed = 2 + Math.random() * 5.5;
+            particles.push({
+                x, y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                alpha: 1,
+                decay: 0.015 + Math.random() * 0.015,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                size: 2 + Math.random() * 2.5
+            });
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles = particles.filter(p => p.alpha > 0.02);
+        for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.06; // gravity
+            p.alpha -= p.decay;
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (particles.length > 0) {
+            animId = requestAnimationFrame(animate);
+        } else {
+            animId = null;
+        }
+    }
+
+    window.launchFireworksBurst = function(bursts = 4) {
+        for (let i = 0; i < bursts; i++) {
+            setTimeout(() => {
+                const x = canvas.width * (0.2 + Math.random() * 0.6);
+                const y = canvas.height * (0.15 + Math.random() * 0.45);
+                createBurst(x, y);
+                if (!animId) animate();
+            }, i * 180);
+        }
+    };
+
+    // Subtle welcome fireworks on initial load
+    window.addEventListener('load', () => {
+        setTimeout(() => window.launchFireworksBurst(3), 400);
+    });
+})();
+</script>
+</body>
+</html>
